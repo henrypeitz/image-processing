@@ -43,23 +43,6 @@ export function UserMenu({ isVisible, username, onToggle }: UserMenuProps) {
               Ola, {username}!
             </div>
           </div>
-
-          <button
-            type="button"
-            className="flex h-9 w-full cursor-pointer items-center gap-2 rounded-md px-3 text-sm transition-all duration-200 hover:translate-x-1 hover:bg-[var(--surface-muted)]"
-          >
-            <User className="h-4 w-4" />
-            Profile
-          </button>
-
-          <button
-            type="button"
-            className="flex h-9 w-full cursor-pointer items-center gap-2 rounded-md px-3 text-sm transition-all duration-200 hover:translate-x-1 hover:bg-[var(--surface-muted)]"
-          >
-            <Settings className="h-4 w-4" />
-            Settings
-          </button>
-
           <button
             type="button"
             className="flex h-9 w-full cursor-pointer items-center gap-2 rounded-md px-3 text-sm transition-all duration-200 hover:translate-x-1 hover:bg-[var(--surface-muted)]"
