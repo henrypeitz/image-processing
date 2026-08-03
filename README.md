@@ -91,7 +91,7 @@ Para um app demo com usuário compartilhado, essa decisão evita que a conta acu
 
 ## Usuário De Teste
 
-A ideia atual é criar uma conta de teste, por exemplo:
+Atualmente, há uma conta de teste:
 
 ```txt
 email: test@gmail.com
@@ -267,40 +267,17 @@ npm run lint
 ## Deploy
 
 
-- backend em Render ou Railway;
-- frontend em Vercel ou Netlify;
-- MongoDB em MongoDB Atlas;
-- imagens em Supabase Storage.
+- Backend em Render;
+- Frontend na Vercel;
+- MongoDB pelo MongoDB Atlas;
+- Imagens no Supabase Storage.
 
-No Render, configure o backend como Web Service:
 
-- Root Directory: `backend`
-- Build Command: `npm install && npm run build`
-- Start Command: `npm start`
-- Health Check Path: `/health`
+### Testar a API:
 
-O backend escuta no `PORT` fornecido pelo Render e faz bind em `0.0.0.0`. Se aparecer `No open ports detected`, confira se a pasta raiz do serviço está como `backend` e se a conexão com MongoDB Atlas está liberada.
-
-Ordem:
-
-1. Criar MongoDB de produção.
-2. Configurar Supabase Storage com bucket privado.
-3. Deployar backend.
-4. Testar `GET /health`.
-5. Deployar frontend com `VITE_API_URL` apontando para o backend.
-6. Criar o usuário de teste.
-7. Fazer testes: login, upload, apply, Recent, save, logout/login.
+`GET /health`
 
 Em produção, se frontend e backend estiverem em domínios diferentes:
-
-```env
-NODE_ENV=production
-COOKIE_SAME_SITE=none
-CORS_ORIGINS=https://seu-frontend.com
-VITE_API_URL=https://seu-backend.com/api
-```
-
-Cookies `Secure` exigem HTTPS.
 
 ## O Que Ainda Falta
 
@@ -309,5 +286,5 @@ Melhorias futuras:
 - testes unitários para services/controllers;
 - testes de integração para `POST /api/image/edit`;
 - limpeza de arquivos órfãos no Supabase, caso algum upload falhe antes de salvar histórico;
-- rate limit com Redis se houver múltiplas instâncias;
+- rate limit com Redis se houver múltiplas instâncias e caching de imagens;
 - logs estruturados no backend.

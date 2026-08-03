@@ -1,4 +1,4 @@
-import { LogOutIcon, Moon, Settings, Sun, User } from "lucide-react";
+import { LogOutIcon, Moon, Sun } from "lucide-react";
 
 import { useAuth } from "../../../hooks/useAuth";
 import { useTheme } from "../../../hooks/useTheme";
