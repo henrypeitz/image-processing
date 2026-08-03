@@ -9,7 +9,9 @@ export async function connectDatabase() {
   }
 
   try {
-    await mongoose.connect(uri);
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: env.mongoServerSelectionTimeoutMs,
+    });
     console.log("MongoDB conectado com sucesso");
   } catch (error) {
     console.error("Erro ao conectar no MongoDB:", error);

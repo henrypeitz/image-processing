@@ -67,6 +67,10 @@ export const env = {
   ),
   authRateLimitWindowMs: numberEnv("AUTH_RATE_LIMIT_WINDOW_MS", 60 * 1000),
   authRateLimitMaxRequests: numberEnv("AUTH_RATE_LIMIT_MAX_REQUESTS", 20),
+  mongoServerSelectionTimeoutMs: numberEnv(
+    "MONGO_SERVER_SELECTION_TIMEOUT_MS",
+    10000,
+  ),
   imageHistoryRetentionHours: numberEnv("IMAGE_HISTORY_RETENTION_HOURS", 24),
   imageHistoryCleanupIntervalMs: numberEnv(
     "IMAGE_HISTORY_CLEANUP_INTERVAL_MS",

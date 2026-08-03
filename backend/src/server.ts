@@ -29,9 +29,6 @@ const allowedOrigins =
     .map((origin) => origin.replace(/\/$/, ""))
     .filter(Boolean) ?? defaultAllowedOrigins;
 
-await connectDatabase();
-startImageHistoryCleanup();
-
 app.use(
   cors({
     origin: allowedOrigins,
@@ -48,6 +45,10 @@ app.get("/health", (_req: Request, res: Response) => {
 app.use(router);
 app.use(errorMiddleware);
 
-app.listen(env.port, () => {
+app.listen(env.port, "0.0.0.0", () => {
   console.log(`Servidor rodando na porta ${env.port}`);
+});
+
+void connectDatabase().then(() => {
+  startImageHistoryCleanup();
 });

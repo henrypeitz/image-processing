@@ -213,6 +213,7 @@ IMAGE_HISTORY_RETENTION_HOURS=24
 IMAGE_HISTORY_CLEANUP_INTERVAL_MS=3600000
 
 MONGODB_URI=mongodb://user:password@localhost:27017/imageprocessing?authSource=admin
+MONGO_SERVER_SELECTION_TIMEOUT_MS=10000
 
 SUPABASE_BUCKET=image-processing
 SUPABASE_URL=https://your-project.supabase.co
@@ -270,6 +271,15 @@ npm run lint
 - frontend em Vercel ou Netlify;
 - MongoDB em MongoDB Atlas;
 - imagens em Supabase Storage.
+
+No Render, configure o backend como Web Service:
+
+- Root Directory: `backend`
+- Build Command: `npm install && npm run build`
+- Start Command: `npm start`
+- Health Check Path: `/health`
+
+O backend escuta no `PORT` fornecido pelo Render e faz bind em `0.0.0.0`. Se aparecer `No open ports detected`, confira se a pasta raiz do serviço está como `backend` e se a conexão com MongoDB Atlas está liberada.
 
 Ordem:
 
