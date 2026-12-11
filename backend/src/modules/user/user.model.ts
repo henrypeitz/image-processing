@@ -1,12 +1,5 @@
 import mongoose from "mongoose";
 
-export const USER_ROLES = [
-  "student",
-  "institution_admin",
-  "validator",
-  "platform_admin",
-];
-
 const userSchema = new mongoose.Schema(
   {
     full_name: {

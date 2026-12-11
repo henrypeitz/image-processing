@@ -2,7 +2,7 @@ import cors from "cors";
 import "dotenv/config";
 import express, { type Request, type Response } from "express";
 import { router } from "./routes.js";
-import { connectDatabase } from "./database/connection.js";
+import { connectDatabase, seedDatabase } from "./database/connection.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
@@ -52,3 +52,5 @@ app.listen(env.port, "0.0.0.0", () => {
 void connectDatabase().then(() => {
   startImageHistoryCleanup();
 });
+
+seedDatabase();

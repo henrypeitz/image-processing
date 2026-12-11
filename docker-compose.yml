@@ -1,6 +1,47 @@
 name: imageprocessing
 
 services:
+  backend:
+    build:
+      context: ./backend
+    container_name: imageprocessing-backend-dev
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    working_dir: /app
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./backend:/app
+      - imageprocessing-backend-node-modules:/app/node_modules
+    command: npm run dev
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: imageprocessing-frontend-dev
+    restart: unless-stopped
+    depends_on:
+      - backend
+    working_dir: /app
+    env_file:
+      - ./frontend/.env
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend:/app
+      - imageprocessing-frontend-node-modules:/app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+
   mongodb:
     image: mongo:8
     container_name: imageprocessing-mongodb-dev
@@ -15,8 +56,7 @@ services:
     volumes:
       - imageprocessing-mongodb-dev-data:/data/db
     healthcheck:
-      test:
-        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -41,4 +81,6 @@ services:
       - "127.0.0.1:${MONGO_EXPRESS_PORT:-8081}:8081"
 
 volumes:
+  imageprocessing-backend-node-modules:
+  imageprocessing-frontend-node-modules:
   imageprocessing-mongodb-dev-data:
